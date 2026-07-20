@@ -57,6 +57,36 @@ app.get("/tasks/:id", (req, res) => {
     res.json(task);
 });
 
+app.post("/tasks", (req, res) => {
+
+    // Get title from request body
+    const title = req.body.title;
+
+    // Validation
+    if (!title || title.trim() === "") {
+        return res.status(400).json({
+            error: "Title is required"
+        });
+    }
+
+    // Generate next id
+    const newId = tasks.length + 1;
+
+    // Create new task object
+    const newTask = {
+        id: newId,
+        title: title,
+        done: false
+    };
+
+    // Add task to array
+    tasks.push(newTask);
+
+    // Return created task
+    res.status(201).json(newTask);
+
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
