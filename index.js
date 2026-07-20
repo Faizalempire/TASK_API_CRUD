@@ -1,4 +1,7 @@
 const express = require("express");
+const swaggerUi = require("swagger-ui-express");
+const swaggerDocument = require("./openapi.json");
+console.log(swaggerDocument);
 
 const app = express();
 app.use(express.json());
@@ -87,7 +90,7 @@ app.post("/tasks", (req, res) => {
 
 });
 
-app.put("/tasks:id",(req,res) => {
+app.put("/tasks/:id",(req,res) => {
     const id = parseInt(req.params.id);
     const task =tasks.find(task => task.id === id);
 
@@ -135,6 +138,11 @@ app.delete("/tasks/:id", (req, res) => {
     res.status(204).send();
 
 });
+app.use(
+    "/docs",
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerDocument)
+);
 
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
