@@ -151,10 +151,11 @@ express/
 ```
 
 Below is the interactive Swagger UI documentation for the Task API.
+## Swagger UI
 
-```markdown
+Below is the interactive Swagger UI documentation for the Task API.
+
 ![Swagger UI](docs/Swagger.png)
-```
 
 ---
 
