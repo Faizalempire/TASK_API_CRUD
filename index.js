@@ -87,6 +87,55 @@ app.post("/tasks", (req, res) => {
 
 });
 
+app.put("/tasks:id",(req,res) => {
+    const id = parseInt(req.params.id);
+    const task =tasks.find(task => task.id === id);
+
+    if(!task){
+        return res.status(404).json({
+            error: `Task ${id} not found`
+        });
+    }
+    const {title, done} = req.body; 
+    if (
+        title === undefined && title.trim() === "" && typeof done !== "boolean"
+    ) {
+        return res.status(400).json({
+            error: "Title and done are required"
+        });
+    }
+    
+    task.title ="buy milk";
+    task.done = true;
+
+    res.json(task);
+});
+app.delete("/tasks/:id", (req, res) => {
+
+    // Get id from URL
+    const id = parseInt(req.params.id);
+
+    // Find index of task
+    const index = tasks.findIndex(function(task) {
+        return task.id === id;
+    });
+
+    // If task doesn't exist
+    if (index === -1) {
+        return res.status(404).json({
+            error: `Task ${id} not found`
+        });
+    }
+
+    // Remove task from array
+    tasks.splice(index, 1);
+    // start at index 1, remove 1 element
+
+    // Return 204 No Content
+    res.status(204).send();
+
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
