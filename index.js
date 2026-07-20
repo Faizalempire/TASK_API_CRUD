@@ -108,8 +108,8 @@ app.put("/tasks/:id",(req,res) => {
         });
     }
     
-    task.title ="buy milk";
-    task.done = true;
+    task.title = title;
+    task.done = done;
 
     res.json(task);
 });
